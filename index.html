@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Modern Pricing Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Floating shapes animation */
+      .floating-shape {
+        animation: float 6s ease-in-out infinite;
+      }
+      .floating-shape2 {
+        animation: float2 8s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-20px) scale(1.05);
+        }
+      }
+      @keyframes float2 {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(15px) scale(0.95);
+        }
+      }
+      /* Card glow on hover */
+      .card-hover {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-hover:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 32px 0 rgba(59, 130, 246, 0.25),
+          0 8px 32px 0 rgba(0, 0, 0, 0.1);
+      }
+      /* Animated gradient button */
+      .gradient-btn {
+        background: linear-gradient(90deg, #6366f1, #06b6d4, #f472b6);
+        background-size: 200% 200%;
+        animation: gradientMove 3s ease infinite;
+        transition: box-shadow 0.3s, transform 0.2s;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .gradient-btn:hover {
+        box-shadow: 0 4px 24px 0 rgba(99, 102, 241, 0.25);
+        transform: translateY(-2px) scale(1.04);
+      }
+      /* Toggle animation */
+      .toggle-switch {
+        transition: background 0.3s;
+      }
+      .toggle-dot {
+        transition: transform 0.3s;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-blue-50 via-pink-50 to-cyan-50 min-h-screen flex items-center justify-center relative overflow-hidden"
+  >
+    <!-- Floating background shapes -->
+    <div
+      class="absolute top-10 left-10 w-32 h-32 bg-gradient-to-tr from-blue-400 to-cyan-300 rounded-full opacity-30 floating-shape blur-2xl"
+    ></div>
+    <div
+      class="absolute bottom-16 right-16 w-24 h-24 bg-gradient-to-tr from-pink-400 to-purple-300 rounded-full opacity-30 floating-shape2 blur-2xl"
+    ></div>
+    <div
+      class="absolute top-1/2 left-1/2 w-16 h-16 bg-gradient-to-tr from-cyan-400 to-blue-300 rounded-full opacity-20 floating-shape blur-2xl"
+      style="transform: translate(-50%, -50%)"
+    ></div>
+
+    <div class="w-full max-w-5xl mx-auto px-4 py-12 z-10 relative">
+      <!-- Pricing Toggle -->
+      <div class="flex justify-center mb-10">
+        <div
+          class="flex items-center space-x-4 bg-white/70 backdrop-blur rounded-full px-4 py-2 shadow"
+        >
+          <span class="text-sm font-medium text-gray-600">Monthly</span>
+          <button
+            id="togglePricing"
+            class="relative w-14 h-7 toggle-switch bg-gradient-to-r from-blue-400 to-pink-400 rounded-full focus:outline-none"
+          >
+            <span
+              id="toggleDot"
+              class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow toggle-dot"
+            ></span>
+          </button>
+          <span class="text-sm font-medium text-gray-600">Yearly</span>
+        </div>
+      </div>
+
+      <!-- Pricing Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div
+          class="card-hover rounded-3xl shadow-lg bg-gradient-to-br from-blue-400 via-cyan-400 to-blue-600 p-8 text-white relative overflow-hidden"
+        >
+          <h3 class="text-2xl font-bold mb-2">Starter</h3>
+          <p class="mb-6 text-blue-100">Perfect for individuals</p>
+          <div class="flex items-end mb-6">
+            <span class="text-4xl font-extrabold" id="price1">$19</span>
+            <span class="ml-2 text-lg text-blue-100" id="period1">/mo</span>
+          </div>
+          <ul class="mb-8 space-y-2 text-blue-100">
+            <li>✔ 5 Projects</li>
+            <li>✔ Basic Support</li>
+            <li>✔ 10GB Storage</li>
+          </ul>
+          <button
+            class="gradient-btn w-full py-3 rounded-xl text-lg font-semibold text-white shadow-lg hover:scale-105 transition"
+          >
+            Select Plan
+          </button>
+        </div>
+        <!-- Card 2 -->
+        <div
+          class="card-hover rounded-3xl shadow-lg bg-gradient-to-br from-pink-400 via-purple-400 to-pink-600 p-8 text-white relative overflow-hidden border-4 border-white/30"
+        >
+          <div
+            class="absolute top-4 right-4 bg-white/20 text-xs px-3 py-1 rounded-full font-semibold"
+          >
+            Popular
+          </div>
+          <h3 class="text-2xl font-bold mb-2">Pro</h3>
+          <p class="mb-6 text-pink-100">For growing teams</p>
+          <div class="flex items-end mb-6">
+            <span class="text-4xl font-extrabold" id="price2">$39</span>
+            <span class="ml-2 text-lg text-pink-100" id="period2">/mo</span>
+          </div>
+          <ul class="mb-8 space-y-2 text-pink-100">
+            <li>✔ 25 Projects</li>
+            <li>✔ Priority Support</li>
+            <li>✔ 100GB Storage</li>
+          </ul>
+          <button
+            class="gradient-btn w-full py-3 rounded-xl text-lg font-semibold text-white shadow-lg hover:scale-105 transition"
+          >
+            Select Plan
+          </button>
+        </div>
+        <!-- Card 3 -->
+        <div
+          class="card-hover rounded-3xl shadow-lg bg-gradient-to-br from-cyan-400 via-blue-400 to-purple-400 p-8 text-white relative overflow-hidden"
+        >
+          <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+          <p class="mb-6 text-cyan-100">Best for organizations</p>
+          <div class="flex items-end mb-6">
+            <span class="text-4xl font-extrabold" id="price3">$79</span>
+            <span class="ml-2 text-lg text-cyan-100" id="period3">/mo</span>
+          </div>
+          <ul class="mb-8 space-y-2 text-cyan-100">
+            <li>✔ Unlimited Projects</li>
+            <li>✔ 24/7 Support</li>
+            <li>✔ 1TB Storage</li>
+          </ul>
+          <button
+            class="gradient-btn w-full py-3 rounded-xl text-lg font-semibold text-white shadow-lg hover:scale-105 transition"
+          >
+            Select Plan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Pricing toggle logic
+      const toggleBtn = document.getElementById("togglePricing");
+      const toggleDot = document.getElementById("toggleDot");
+      let yearly = false;
+      const prices = [
+        { monthly: 19, yearly: 190 },
+        { monthly: 39, yearly: 390 },
+        { monthly: 79, yearly: 790 },
+      ];
+      const priceEls = [
+        document.getElementById("price1"),
+        document.getElementById("price2"),
+        document.getElementById("price3"),
+      ];
+      const periodEls = [
+        document.getElementById("period1"),
+        document.getElementById("period2"),
+        document.getElementById("period3"),
+      ];
+
+      toggleBtn.addEventListener("click", () => {
+        yearly = !yearly;
+        // Animate toggle dot
+        toggleDot.style.transform = yearly
+          ? "translateX(28px)"
+          : "translateX(0)";
+        // Animate background
+        toggleBtn.style.background = yearly
+          ? "linear-gradient(to right,#f472b6,#6366f1)"
+          : "linear-gradient(to right,#6366f1,#f472b6)";
+        // Animate prices
+        priceEls.forEach((el, i) => {
+          el.style.opacity = 0;
+          setTimeout(() => {
+            el.textContent = yearly
+              ? `$${prices[i].yearly}`
+              : `$${prices[i].monthly}`;
+            el.style.opacity = 1;
+          }, 200);
+        });
+        periodEls.forEach((el) => {
+          el.style.opacity = 0;
+          setTimeout(() => {
+            el.textContent = yearly ? "/yr" : "/mo";
+            el.style.opacity = 1;
+          }, 200);
+        });
+      });
+    </script>
+  </body>
+</html>
